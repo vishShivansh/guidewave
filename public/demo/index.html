@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuideWave Demo Site</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- yahan GuideWave ka embed add kar rahe hain -->
+  <script src="http://localhost:3000/embed.js"></script>
+</head>
+<body>
+  <!-- Simple Navbar -->
+  <nav class="navbar">
+    <h1 class="logo">My Demo Site</h1>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h2>Welcome to the Demo!</h2>
+    <p>This is a simple HTML site where GuideWave can run.</p>
+    <button id="startBtn">Get Started</button>
+  </header>
+
+  <!-- Form Section -->
+  <section class="form-section">
+    <h3>Join Newsletter</h3>
+    <input id="email" type="email" placeholder="Enter your email" />
+    <button id="submitBtn">Subscribe</button>
+  </section>
+
+  <script>
+    async function startTour() {
+      // apna flow ID yahan daalo
+      const res = await fetch("http://localhost:3000/api/flows/1a519680-b80e-462e-a953-fb339f6be1f8");
+      const { flow } = await res.json();
+
+      // GuideWave play karega
+      window.GuideWave.play({ flow, mode: "interactive" });
+    }
+
+    // Example: page load ke 1 sec baad tour auto start
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(startTour, 1000);
+    });
+  </script>
+</body>
+</html>

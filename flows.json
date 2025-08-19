@@ -1,0 +1,83 @@
+{
+  "flows": [
+    {
+      "id": "351ab6d5-a338-48ae-bce7-f1b126b13367",
+      "name": "Onboarding Tour",
+      "domainPattern": "localhost",
+      "locale": "en",
+      "createdAt": "2025-08-19T11:01:25.406Z",
+      "steps": []
+    },
+    {
+      "id": "278c6dbd-1ada-4ebf-a935-c5ab91dddafc",
+      "name": "second flow",
+      "domainPattern": "localhost",
+      "locale": "en",
+      "createdAt": "2025-08-19T11:02:11.946Z",
+      "steps": [
+        {
+          "id": "879212d4-81df-4aca-8f11-6c4461f1d71f",
+          "order": 1,
+          "selector": "button",
+          "action": "input",
+          "copy": "Click the button",
+          "guard": {
+            "expectVisible": true
+          },
+          "value": "2"
+        },
+        {
+          "id": "9d06be72-c431-4da2-98b4-c65b2a9f8358",
+          "order": 2,
+          "selector": "button",
+          "action": "click",
+          "copy": "Click the button222",
+          "guard": {
+            "expectVisible": true
+          },
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "1a519680-b80e-462e-a953-fb339f6be1f8",
+      "name": "Demo Onboarding Tour",
+      "domainPattern": "*",
+      "locale": "en",
+      "createdAt": "2025-08-19T11:11:05.211Z",
+      "steps": [
+        {
+          "id": "567568dc-d9a2-4d11-a708-6f2d64cf5a42",
+          "order": 1,
+          "selector": "#startBtn",
+          "action": "click",
+          "copy": "Click the Get Started button to begin!",
+          "guard": {
+            "expectVisible": true
+          }
+        },
+        {
+          "id": "c7d826c8-4d85-428e-b9ec-8355bc8dbe16",
+          "order": 2,
+          "selector": "#email",
+          "action": "input",
+          "copy": "Enter your email address here.",
+          "guard": {
+            "expectVisible": true
+          },
+          "value": "demo@example.com"
+        },
+        {
+          "id": "f0d0dd48-280e-42b0-9c97-9731a1793492",
+          "order": 3,
+          "selector": "#submitBtn",
+          "action": "click",
+          "copy": "Finally, click Subscribe to join the newsletter.",
+          "guard": {
+            "expectVisible": true
+          }
+        }
+      ]
+    }
+  ]
+}
